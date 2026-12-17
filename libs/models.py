@@ -49,7 +49,7 @@ def get_chat_model(role: str = "specialist") -> BaseChatModel:
         api_key = os.getenv("GEMINI_API_KEY")
         if not api_key:
             raise ValueError("GEMINI_API_KEY is not set in your .env file.")
-        model_name = "gemini-2.0-flash" if role in ["triage", "specialist"] else "gemini-1.5-pro"
+        model_name = os.getenv("GEMINI_MODEL", "gemini-flash-lite-latest")
         return ChatGoogleGenerativeAI(
             model=model_name,
             google_api_key=api_key,
