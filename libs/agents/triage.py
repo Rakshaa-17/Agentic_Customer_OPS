@@ -36,7 +36,7 @@ def triage_node(state: AgentState) -> Dict[str, Any]:
     llm = get_chat_model("triage")
     structured_llm = llm.with_structured_output(TriageOutput)
     
-    last_user_message = next((m.content for m in reversed(state["messages"]) if m.type == "human"), "")
+    last_user_message = next((m.text for m in reversed(state["messages"]) if m.type == "human"), "")
     
     messages = [
         SystemMessage(content=TRIAGE_SYSTEM_PROMPT),

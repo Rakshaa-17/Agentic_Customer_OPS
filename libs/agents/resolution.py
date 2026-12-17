@@ -37,6 +37,6 @@ def resolution_node(state: AgentState) -> Dict[str, Any]:
     response = llm.invoke(prompt)
     
     return {
-        "messages": [AIMessage(content=response.content)],
+        "messages": [AIMessage(content=response.text)],
         "step_count": state.get("step_count", 0) + 1
     }
