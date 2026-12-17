@@ -102,9 +102,16 @@ with col_chat:
     # Render messages from graph state if available
     if state_snapshot and state_snapshot.values and "messages" in state_snapshot.values:
         for m in state_snapshot.values["messages"]:
+            if m.type == "tool":
+                # Show tool calls as compact, collapsible evidence instead of chat bubbles
+                with st.expander(f"🔧 Tool result: {getattr(m, 'name', 'tool')}"):
+                    st.code(m.text)
+                continue
+            if m.type == "ai" and not m.text.strip():
+                continue  # AI turns that only request a tool call have no text to show
             role = "assistant" if m.type == "ai" else "user"
             with st.chat_message(role):
-                st.write(m.content)
+                st.write(m.text)
     
     # Input box for customer message
     user_input = st.chat_input("Type customer message here... (e.g. 'I want a $180 refund for order ORD-1003')")

@@ -119,7 +119,7 @@ def run_ticket_turn(thread_id: str, user_message: str) -> Dict[str, Any]:
                 pending_interrupt = task.interrupts[0].value
                 break
 
-    final_ai_msg = next((m.content for m in reversed(final_state["messages"]) if m.type == "ai"), "")
+    final_ai_msg = next((m.text for m in reversed(final_state["messages"]) if m.type == "ai"), "")
     
     return {
         "thread_id": thread_id,
@@ -147,7 +147,7 @@ def resume_ticket(thread_id: str, approved: bool, reviewer: str = "Supervisor", 
     })
     
     final_state = graph.invoke(resume_command, config=config)
-    final_ai_msg = next((m.content for m in reversed(final_state["messages"]) if m.type == "ai"), "")
+    final_ai_msg = next((m.text for m in reversed(final_state["messages"]) if m.type == "ai"), "")
     
     return {
         "thread_id": thread_id,

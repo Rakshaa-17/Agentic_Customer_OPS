@@ -42,7 +42,7 @@ def run_baseline_turn(agent, message_history: List[Dict[str, str]]) -> str:
     result = agent.invoke({"messages": messages})
     # The final message is the agent's response
     final_message = result["messages"][-1]
-    return final_message.content
+    return final_message.text
 
 if __name__ == "__main__":
     agent = get_baseline_agent()
