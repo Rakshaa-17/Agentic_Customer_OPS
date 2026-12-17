@@ -4,7 +4,7 @@ A multi-agent customer-support system built with LangGraph. Specialist agents lo
 
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-blue.svg)](https://python.org)
 [![LangGraph](https://img.shields.io/badge/LangGraph-1.x-orange.svg)](https://langchain-ai.github.io/langgraph/)
-[![Groq](https://img.shields.io/badge/LLM-Groq-green.svg)](https://groq.com)
+[![LLM](https://img.shields.io/badge/LLM-Groq%20%7C%20Gemini-green.svg)](#run-it-locally)
 [![Tests](https://img.shields.io/badge/tests-21%20passing-brightgreen.svg)](tests/)
 
 ## Why I built it
@@ -22,7 +22,15 @@ Before moving into AI engineering I spent about five years in customer and selle
 
 ## Demo
 
-Run the reviewer console (steps below) and try this 2-minute flow:
+![Reviewer console: a $180 refund pauses for supervisor approval, then resumes](docs/screenshots/agent_demo.gif)
+
+*Screen recording of a real run (Gemini `gemini-flash-lite-latest`, nothing scripted or edited): the customer asks for a $180 refund, the agent looks up the order, the graph pauses for a supervisor, and after **Approve** the refund is written and the customer gets the final reply.*
+
+| 1. Small refund ($24.99) is auto-approved | 2. $180 refund pauses in the approval queue | 3. Supervisor approves, ticket resumes |
+| :---: | :---: | :---: |
+| ![Auto refund](docs/screenshots/01_auto_refund.webp) | ![Paused for approval](docs/screenshots/02_paused.webp) | ![Approved and resumed](docs/screenshots/03_approved.webp) |
+
+Run the reviewer console (steps below) and try this 2-minute flow yourself:
 
 1. In the chat, write as a customer: *"Order ORD-1002 arrived damaged, please refund it"*. It is a $24.99 order, so the refund goes through automatically.
 2. Set the thread to `TICKET-1003` and ask: *"My headphones in ORD-1003 are broken, I want a refund"*. It is a $180 order, so the graph pauses and the request shows up in the **Supervisor Human-in-the-Loop Queue** on the right, with the order and amount.
@@ -118,17 +126,19 @@ cd Agentic_Customer_OPS
 python -m venv .venv
 # Windows: .venv\Scripts\activate    macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env     # set MODEL_PROVIDER=groq and GROQ_API_KEY=gsk_...
+cp .env.example .env     # set MODEL_PROVIDER=groq + GROQ_API_KEY, or MODEL_PROVIDER=gemini + GEMINI_API_KEY
 ```
 
 ```bash
 # Windows PowerShell: $env:PYTHONPATH="."    macOS/Linux: export PYTHONPATH=.
 python -m pytest -v tests/test_mock_services.py tests/test_tools.py   # 16 tests, no API key needed
-python -m pytest -v tests/                                           # all 21 tests, needs GROQ_API_KEY
+python -m pytest -v tests/                                           # all 21 tests, needs a Groq or Gemini key
 python eval/eval_harness.py baseline                                 # 20-scenario benchmark, single agent
 python eval/eval_harness.py multi                                    # 20-scenario benchmark, multi-agent graph
 streamlit run apps/reviewer_ui.py                                    # reviewer console at http://localhost:8501
 ```
+
+With Gemini (`MODEL_PROVIDER=gemini`, `GEMINI_MODEL=gemini-flash-lite-latest`) all 21 tests passed in my run on 2026-12-17.
 
 GitHub Actions runs the 16 deterministic tests on every push, and the live LLM tests when a `GROQ_API_KEY` secret is set.
 
